@@ -1,0 +1,81 @@
+export const galleryCategories = ["All", "Shop", "Custom Builds", "Workshop", "CCTV"];
+
+export const galleryItems = [
+  {
+    id: "g-shop-interior",
+    src: "/images/shop/shop-interior.jpg",
+    alt: "Inside the Elegant Computers store in Madhyamgram",
+    category: "Shop",
+    caption: "Store floor — Madhyamgram",
+  },
+  {
+    id: "g-product-displays",
+    src: "/images/shop/product-displays.jpg",
+    alt: "Product displays and accessories at Elegant Computers",
+    category: "Shop",
+    caption: "Accessories & peripherals display",
+  },
+  {
+    id: "g-counter-display",
+    src: "/images/shop/counter-display.jpg",
+    alt: "Counter display of software boxes and peripherals",
+    category: "Shop",
+    caption: "Counter display",
+  },
+  {
+    id: "g-hero-rig",
+    src: "/images/hero/hero-rig.jpg",
+    alt: "Custom gaming PC build with blue lighting built by Elegant Computers",
+    category: "Custom Builds",
+    caption: "Custom gaming rig — blue theme",
+  },
+  {
+    id: "g-battlestation",
+    src: "/images/gaming/battlestation.jpg",
+    alt: "Complete gaming battlestation setup",
+    category: "Custom Builds",
+    caption: "Full battlestation setup",
+  },
+  {
+    id: "g-build-01",
+    src: "/images/custom-builds/build-01.jpg",
+    alt: "Inside a hand-assembled custom PC build",
+    category: "Custom Builds",
+    caption: "Hand-assembled internals",
+  },
+  {
+    id: "g-laptop-repair",
+    src: "/images/services/laptop-repair/laptop-repair.jpg",
+    alt: "Laptop opened up for repair on the workbench",
+    category: "Workshop",
+    caption: "Laptop service — workbench",
+  },
+  {
+    id: "g-desktop-repair",
+    src: "/images/services/desktop-repair/desktop-repair.jpg",
+    alt: "Hardware diagnostics on a circuit board",
+    category: "Workshop",
+    caption: "Hardware diagnostics",
+  },
+  {
+    id: "g-circuit-macro",
+    src: "/images/services/circuit-macro.jpg",
+    alt: "Macro view of a computer circuit board",
+    category: "Workshop",
+    caption: "Component-level care",
+  },
+  {
+    id: "g-cctv-01",
+    src: "/images/services/cctv/cctv-01.jpg",
+    alt: "CCTV dome camera installed on a wall",
+    category: "CCTV",
+    caption: "Indoor dome camera install",
+  },
+  {
+    id: "g-cctv-04",
+    src: "/images/services/cctv/cctv-04.jpg",
+    alt: "Outdoor surveillance camera mounted on a post",
+    category: "CCTV",
+    caption: "Outdoor surveillance post",
+  },
+];
