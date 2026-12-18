@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import ProductGrid from "./ProductGrid";
-import { getRelatedProducts } from "@/services/productService";
 
 const SORT_OPTIONS = [
   { value: "featured", label: "Featured first" },
@@ -20,12 +19,18 @@ export default function ProductExplorer({ products, categories, brands }) {
   const [brand, setBrand] = useState("All");
   const [sort, setSort] = useState("featured");
   const [drawerOpen, setDrawerOpen] = useState(false);
-useEffect(() => {
-  document.body.style.overflow = drawerOpen ? "hidden" : "";
-  return () => {
-    document.body.style.overflow = "";
-  };
-}, [drawerOpen]);
+
+  // Lock page scroll while the mobile drawer is open (html + body)
+  useEffect(() => {
+    const html = document.documentElement;
+    html.style.overflow = drawerOpen ? "hidden" : "";
+    document.body.style.overflow = drawerOpen ? "hidden" : "";
+    return () => {
+      html.style.overflow = "";
+      document.body.style.overflow = "";
+    };
+  }, [drawerOpen]);
+
   const filtered = useMemo(() => {
     let list = [...products];
     const q = search.trim().toLowerCase();
@@ -129,8 +134,14 @@ useEffect(() => {
 
   return (
     <div className="grid gap-10 lg:grid-cols-[280px_1fr]">
+      {/* Desktop sidebar: sticky, own scroll, ignored by Lenis */}
       <aside className="hidden lg:block" data-testid="products-sidebar">
-        <div className="sticky top-24 rounded-2xl border border-ink/8 bg-white p-7 shadow-sm">{Filters}</div>
+        <div
+          data-lenis-prevent
+          className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain rounded-2xl border border-ink/8 bg-white p-7 shadow-sm"
+        >
+          {Filters}
+        </div>
       </aside>
 
       <div>
@@ -176,7 +187,10 @@ useEffect(() => {
           </button>
         </div>
 
-        <p className="mt-4 font-mono text-[11px] uppercase tracking-wider2 text-slate-500" data-testid="products-result-count">
+        <p
+          className="mt-4 font-mono text-[11px] uppercase tracking-wider2 text-slate-500"
+          data-testid="products-result-count"
+        >
           {filtered.length} product{filtered.length === 1 ? "" : "s"}
           {category !== "All" ? ` · ${category}` : ""}
           {brand !== "All" ? ` · ${brand}` : ""}
@@ -195,17 +209,18 @@ useEffect(() => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setDrawerOpen(false)}
+              data-lenis-prevent
               className="fixed inset-0 z-[80] bg-obsidian/70 backdrop-blur-sm lg:hidden"
             />
-          <motion.div
-  initial={{ x: "100%" }}
-  animate={{ x: 0 }}
-  exit={{ x: "100%" }}
-  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-  data-lenis-prevent
-  className="fixed inset-y-0 right-0 z-[90] w-[85vw] max-w-sm overflow-y-auto overscroll-contain bg-stone-50 p-6 lg:hidden"
-  data-testid="products-filter-drawer"
->
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              data-lenis-prevent
+              className="fixed inset-y-0 right-0 z-[90] w-[85vw] max-w-sm overflow-y-auto overscroll-contain bg-stone-50 p-6 lg:hidden"
+              data-testid="products-filter-drawer"
+            >
               <div className="mb-6 flex items-center justify-between">
                 <h2 className="font-display text-lg font-bold text-ink">Filters</h2>
                 <button

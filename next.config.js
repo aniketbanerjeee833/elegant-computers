@@ -17,8 +17,8 @@ const nextConfig = {
   devIndicators: false,
 
   // lets your phone load styles and scripts from the dev server
-  allowedDevOrigins: ["192.168.29.2"],
-
+  // allowedDevOrigins: ["192.168.29.2"],
+allowedDevOrigins: ["192.168.1.45"],
   // production: hide the "X-Powered-By: Next.js" header
   poweredByHeader: false,
 
